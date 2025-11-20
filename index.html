@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limkokwing University | Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="floating-motto">
+            Fostering Entrepreneurship,<br>
+            Creativity & Innovation<br>
+            in Sierra Leone
+        </div>
+
+        <div class="splash-content">
+            <img src="Logo.png" alt="Limkokwing Logo" class="splash-logo">
+            
+            <h2>Limkokwing University</h2>
+            <p style="color: var(--text-muted);">Secure Results Portal</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        
+        <div id="login-card" class="glass-card hidden">
+            <div style="margin-bottom: 30px;">
+                <h1>Student Portal</h1>
+                <p style="color: var(--text-muted);">Enter your details to view results</p>
+            </div>
+
+            <div class="input-group">
+                <label>Faculty</label>
+                <select id="faculty">
+                    <option value="bmg">Business Management & Globalization</option>
+                    <option value="ict">Information & Communication Technology</option>
+                    <option value="cmb">Communication, Media & Broadcasting</option>
+                    <option value="di">Design Innovation</option>
+                    <option value="abe">Architecture & the Built Environment</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Semester</label>
+                <select id="semester">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Student ID</label>
+                <input type="text" id="studentIdInput" placeholder="e.g., 905004234">
+            </div>
+
+            <div class="input-group">
+                <label>Registered Full Name</label>
+                <input type="text" id="fullNameInput" placeholder="e.g., Musa Bockarie Lappia">
+            </div>
+
+            <button onclick="processLogin()">Fetch Results</button>
+        </div>
+
+        <div id="results-card" class="glass-card hidden">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <h2 id="display-name">Student Name</h2>
+                <p id="display-id" style="color: var(--text-muted);">ID: 90500000</p>
+                <p id="display-sem" style="color: var(--primary); font-size: 0.9rem; margin-top: 5px;">Semester 1</p>
+            </div>
+
+            <div id="modules-list" style="text-align: left;">
+                </div>
+
+            <div class="gpa-box">
+                <h3>GPA: <span id="gpa-value">0.00</span></h3>
+                <p style="font-size: 0.8rem; margin-top: 5px;">Academic Standing: Good</p>
+            </div>
+
+            <button onclick="window.print()" style="margin-top: 30px;">Download / Print PDF</button>
+            <button class="secondary" onclick="resetApp()">Back to Search</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
